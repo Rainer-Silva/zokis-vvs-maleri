@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="#ffffff">
-  <title>Admin – Förfrågningar | Zokis VVS &amp; Måleri</title>
+  <title>Admin – Zokis VVS &amp; Måleri</title>
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -18,7 +18,7 @@
     <div class="wrap topbar-inner">
       <a class="brand" href="/">
         <img src="/assets/logo.svg" alt="" width="34" height="34">
-        <span><strong>Zokis VVS &amp; Måleri</strong><small>Admin · Förfrågningar</small></span>
+        <span><strong>Zokis VVS &amp; Måleri</strong><small id="brand-sub">Admin</small></span>
       </a>
       <div class="topbar-actions" id="topbar-actions" hidden>
         <button class="icon-btn" id="refresh-btn" type="button" aria-label="Uppdatera">
@@ -28,6 +28,11 @@
         <button class="icon-btn" id="logout-btn" type="button">Logga ut</button>
       </div>
     </div>
+    <nav class="wrap tabs" id="main-tabs" aria-label="Adminmeny" hidden>
+      <button class="tab is-active" type="button" data-tab="forfragningar" aria-current="page">Förfrågningar</button>
+      <button class="tab" type="button" data-tab="fakturor">Fakturor</button>
+      <button class="tab" type="button" data-tab="foretag">Företagsuppgifter</button>
+    </nav>
   </header>
 
   <main class="wrap">
@@ -38,7 +43,7 @@
 
     <section id="login-view" class="panel gate" hidden>
       <h1>Logga in</h1>
-      <p>Ange adminlösenordet för att se inkomna förfrågningar.</p>
+      <p>Ange adminlösenordet för att se inkomna förfrågningar och fakturor.</p>
       <form id="login-form" novalidate>
         <label for="password">Lösenord</label>
         <input id="password" name="password" type="password" autocomplete="current-password" required>
@@ -61,8 +66,123 @@
       <p class="empty" id="empty" hidden>Inga förfrågningar här ännu.</p>
       <div class="cards" id="cards"></div>
     </section>
+
+    <section id="invoices-view" hidden>
+      <div id="invoice-list-panel">
+        <div class="inbox-head">
+          <h1>Fakturor</h1>
+          <button class="btn-primary btn-inline" id="new-invoice-btn" type="button">+ Ny faktura</button>
+        </div>
+        <p class="example-banner" id="invoice-example-banner" hidden>Företagsuppgifterna är <strong>EXEMPEL</strong>. Fyll i riktiga uppgifter under <button type="button" class="link-inline" data-goto="foretag">Företagsuppgifter</button> innan du skickar riktiga fakturor.</p>
+        <p class="email-note" id="invoice-mail-note"></p>
+        <div class="filters" id="invoice-filters" role="tablist" aria-label="Filtrera fakturor">
+          <button class="filter is-active" role="tab" data-ifilter="alla" aria-selected="true">Alla <span class="count" data-icount="alla">0</span></button>
+          <button class="filter" role="tab" data-ifilter="utkast" aria-selected="false">Utkast <span class="count" data-icount="utkast">0</span></button>
+          <button class="filter" role="tab" data-ifilter="skickad" aria-selected="false">Skickade <span class="count" data-icount="skickad">0</span></button>
+          <button class="filter" role="tab" data-ifilter="betald" aria-selected="false">Betalda <span class="count" data-icount="betald">0</span></button>
+        </div>
+        <p class="flash" id="invoice-flash" role="status" hidden></p>
+        <p class="empty" id="invoice-empty" hidden>Inga fakturor här ännu. Tryck på ”Ny faktura” för att skapa en.</p>
+        <div class="invoice-list" id="invoice-list"></div>
+      </div>
+
+      <div id="invoice-editor" class="panel editor" hidden>
+        <div class="editor-head">
+          <button class="link-inline" id="editor-back" type="button">← Tillbaka till fakturor</button>
+          <h1 id="editor-title">Ny faktura</h1>
+          <p class="meta" id="editor-sub"></p>
+        </div>
+        <form id="invoice-form" novalidate>
+          <fieldset class="fs">
+            <legend>Kund</legend>
+            <div class="grid2">
+              <div class="field"><label for="c-name">Namn *</label><input id="c-name" autocomplete="name" required></div>
+              <div class="field"><label for="c-email">E-post</label><input id="c-email" type="email" inputmode="email" autocomplete="email"></div>
+              <div class="field"><label for="c-phone">Telefon</label><input id="c-phone" type="tel" inputmode="tel"></div>
+              <div class="field"><label for="c-address">Adress</label><input id="c-address" autocomplete="street-address"></div>
+              <div class="field"><label for="c-city">Postnummer och ort</label><input id="c-city"></div>
+            </div>
+          </fieldset>
+
+          <fieldset class="fs">
+            <legend>Fakturadetaljer</legend>
+            <div class="grid2">
+              <div class="field"><label for="i-date">Fakturadatum</label><input id="i-date" type="date"></div>
+              <div class="field"><label for="i-days">Betalningsvillkor</label>
+                <select id="i-days"><option value="30">30 dagar</option><option value="15">15 dagar</option></select>
+              </div>
+              <div class="field"><label for="i-due">Förfallodatum</label><input id="i-due" type="date" readonly tabindex="-1"></div>
+              <div class="field"><label for="i-ref">OCR / Referens</label><input id="i-ref" placeholder="T.ex. fakturanummer"></div>
+            </div>
+          </fieldset>
+
+          <fieldset class="fs">
+            <legend>Rader</legend>
+            <div class="items-head" aria-hidden="true"><span>Beskrivning</span><span>Typ</span><span>Antal</span><span>Enhet</span><span>À-pris exkl. moms</span><span>Belopp</span><span></span></div>
+            <div id="items"></div>
+            <button class="btn-secondary" id="add-item" type="button">+ Lägg till rad</button>
+          </fieldset>
+
+          <fieldset class="fs">
+            <legend>ROT-avdrag</legend>
+            <label class="switch"><input type="checkbox" id="i-rot"> <span>Kunden vill använda ROT-avdrag (30 % av arbetskostnaden inkl. moms)</span></label>
+            <div class="grid2 rot-fields" id="rot-fields" hidden>
+              <div class="field"><label for="i-rot-persons">Antal personer som delar på avdraget</label>
+                <select id="i-rot-persons"><option value="1">1 person (max 50 000 kr)</option><option value="2">2 personer (max 100 000 kr)</option></select>
+              </div>
+              <div class="field"><label for="c-fastighet">Fastighetsbeteckning</label><input id="c-fastighet"></div>
+              <div class="field"><label for="c-personnr">Personnummer</label><input id="c-personnr" inputmode="numeric" placeholder="ÅÅÅÅMMDD-XXXX"></div>
+            </div>
+          </fieldset>
+
+          <fieldset class="fs">
+            <legend>Meddelande på fakturan</legend>
+            <div class="field"><label for="i-notes" class="sr-only">Meddelande</label><textarea id="i-notes" rows="2" maxlength="1000" placeholder="Valfritt, t.ex. Tack för förtroendet!"></textarea></div>
+          </fieldset>
+
+          <div class="totals" id="totals" aria-live="polite"></div>
+          <p class="error" id="editor-error" role="alert" hidden></p>
+          <div class="editor-actions">
+            <button class="btn-primary btn-inline" type="submit" id="save-invoice">Spara utkast</button>
+            <a class="btn-secondary" id="preview-pdf" target="_blank" rel="noopener" hidden>Visa PDF</a>
+            <button class="btn-secondary" type="button" id="editor-cancel">Avbryt</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section id="settings-view" hidden>
+      <div class="inbox-head">
+        <h1>Företagsuppgifter</h1>
+      </div>
+      <p class="example-banner" id="settings-example-banner" hidden>Uppgifterna nedan är <strong>EXEMPEL</strong> och syns på fakturan. Ersätt dem med riktiga uppgifter innan du skickar fakturor till kunder.</p>
+      <form id="settings-form" class="panel editor" novalidate>
+        <div class="grid2">
+          <div class="field"><label for="s-companyName">Företagsnamn</label><input id="s-companyName"></div>
+          <div class="field"><label for="s-contactPerson">Kontaktperson</label><input id="s-contactPerson"></div>
+          <div class="field"><label for="s-orgNr">Organisationsnummer</label><input id="s-orgNr"></div>
+          <div class="field"><label for="s-vatNr">Momsregistreringsnummer</label><input id="s-vatNr"></div>
+          <div class="field field-full"><label for="s-address">Adress</label><input id="s-address"></div>
+          <div class="field"><label for="s-phone">Telefon</label><input id="s-phone" type="tel"></div>
+          <div class="field"><label for="s-email">E-post</label><input id="s-email" type="email"></div>
+          <div class="field"><label for="s-bankgiro">Bankgiro</label><input id="s-bankgiro"></div>
+          <div class="field"><label for="s-swish">Swish</label><input id="s-swish"></div>
+          <div class="field"><label for="s-days">Standard betalningsvillkor</label>
+            <select id="s-days"><option value="30">30 dagar</option><option value="15">15 dagar</option></select>
+          </div>
+          <div class="field field-check"><label class="switch"><input type="checkbox" id="s-fSkatt"> <span>Godkänd för F-skatt</span></label></div>
+          <div class="field field-full"><label for="s-footerNote">Sidfot på fakturan</label><textarea id="s-footerNote" rows="2" maxlength="300"></textarea></div>
+        </div>
+        <p class="error" id="settings-error" role="alert" hidden></p>
+        <div class="editor-actions">
+          <button class="btn-primary btn-inline" type="submit">Spara uppgifter</button>
+          <span class="saved" id="settings-saved" role="status"></span>
+        </div>
+      </form>
+    </section>
   </main>
 
+  <div class="toast" id="toast" role="status" hidden></div>
   <script src="/admin/admin.js" defer></script>
 </body>
 </html>

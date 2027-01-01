@@ -48,3 +48,21 @@ Filsystemet i en Railway-tjänst nollställs vid ny deploy. Koppla en **Volume**
 - `POST /api/inquiries` – publikt formulär (honeypot `website`, max 10 förfrågningar per 15 minuter och IP)
 - `POST /api/admin/login`, `POST /api/admin/logout`, `GET /api/admin/session`
 - `GET /api/admin/inquiries`, `PATCH /api/admin/inquiries/:id`, `DELETE /api/admin/inquiries/:id`
+
+## Fakturor
+
+`/admin` har tre flikar: **Förfrågningar**, **Fakturor** och **Företagsuppgifter**.
+
+- **Skapa faktura** på en förfrågan öppnar en ny faktura förifylld med kundens namn, e-post, telefon, ort och beskrivning.
+- Fakturor får löpnummer per år (`2027-001`, `2027-002` …). Summor, moms 25 % och ROT-avdrag (30 % av arbetskostnaden inkl. moms, max 50 000 kr per person) räknas på servern.
+- **Visa PDF** / **Ladda ner** ger en A4-faktura. **Skicka med e-post** skickar PDF:en till kunden via Resend eller SMTP och markerar fakturan som *Skickad*. Saknas e-postinställningar visas ett tydligt meddelande och PDF:en kan laddas ner i stället.
+- **Företagsuppgifter** sparas i `settings.json` och fakturor i `invoices.json` i `DATA_DIR`. Standarduppgifterna är märkta **EXEMPEL** och måste ersättas med riktiga uppgifter före verklig fakturering.
+
+Fakturor via e-post kräver `RESEND_API_KEY` eller `SMTP_HOST` + `SMTP_USER` + `SMTP_PASS` (`NOTIFY_EMAIL` behövs inte för fakturor).
+
+### API (kräver admin-session)
+
+- `GET /api/admin/settings`, `PUT /api/admin/settings`
+- `GET /api/admin/invoices`, `POST /api/admin/invoices`, `PATCH /api/admin/invoices/:id`, `DELETE /api/admin/invoices/:id`
+- `GET /api/admin/invoices/:id/pdf` (`?download=1` för nedladdning)
+- `POST /api/admin/invoices/:id/send`
