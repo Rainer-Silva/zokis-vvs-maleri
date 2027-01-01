@@ -30,7 +30,7 @@
         <a href="#tjanster">Tjänster</a>
         <a href="#sa-jobbar-zoki">Arbetssätt</a>
         <a href="#om">Om Zoki</a>
-        <a href="#kontakt">Kontakt</a>
+        <a href="#kontakt">Begär kontakt</a>
       </nav>
 
       <div class="header-actions">
@@ -83,7 +83,7 @@
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
       </a>
       <a href="#kontakt">
-        <span>Kontakt</span>
+        <span>Begär kontakt</span>
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
       </a>
     </nav>
@@ -314,14 +314,20 @@
       </div>
     </section>
 
-    <section id="kontakt" class="section">
-      <div class="container">
-        <div class="contact-card" data-reveal>
-          <span class="eyebrow">Kontakt</span>
+    <section id="kontakt" class="section section-surface">
+      <div class="container contact-layout">
+        <div class="contact-intro" data-reveal>
+          <span class="eyebrow">Begär kontakt</span>
           <h2>Berätta om ditt projekt</h2>
           <p class="contact-lead">
-            Hör av dig till Zoki för att diskutera ditt uppdrag eller be om en offert – stort som smått.
+            Välj vad du behöver hjälp med, beskriv uppdraget och skicka en förfrågan. Zoki ser den direkt och återkommer till dig.
           </p>
+
+          <ol class="contact-steps">
+            <li><span>1</span>Välj en eller flera tjänster</li>
+            <li><span>2</span>Fyll i hur Zoki når dig</li>
+            <li><span>3</span>Beskriv uppdraget och skicka</li>
+          </ol>
 
           <div class="contact-status" role="status">
             <div class="contact-status-icon" aria-hidden="true">
@@ -331,7 +337,7 @@
             </div>
             <div>
               <strong>Telefon och e-post kommer snart.</strong>
-              <p>Förhandsvisning – kontaktuppgifter, företagsinformation och bilder på utförda arbeten läggs till före lansering.</p>
+              <p>Tills dess kan du skicka en förfrågan via formuläret, så hör Zoki av sig till dig.</p>
             </div>
           </div>
 
@@ -350,6 +356,88 @@
             </div>
           </div>
         </div>
+
+        <div class="inquiry-card" data-reveal>
+          <form id="inquiry-form" class="inquiry-form" novalidate>
+            <fieldset class="form-group">
+              <legend class="form-label">Vad behöver du hjälp med? <span class="req" aria-hidden="true">*</span></legend>
+              <p class="form-hint" id="services-hint">Välj en eller flera.</p>
+              <div class="chip-group" id="service-chips" role="group" aria-describedby="services-hint services-error">
+                <button type="button" class="chip" data-service="VVS" aria-pressed="false">VVS</button>
+                <button type="button" class="chip" data-service="Måleri" aria-pressed="false">Måleri</button>
+                <button type="button" class="chip" data-service="Snickeri &amp; montering" aria-pressed="false">Snickeri &amp; montering</button>
+                <button type="button" class="chip" data-service="Renovering" aria-pressed="false">Renovering</button>
+                <button type="button" class="chip" data-service="Annat" aria-pressed="false">Annat</button>
+              </div>
+              <p class="field-error" id="services-error" hidden></p>
+            </fieldset>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="inq-name">Namn <span class="req" aria-hidden="true">*</span></label>
+                <input class="form-input" id="inq-name" name="name" type="text" autocomplete="name" maxlength="120" required aria-describedby="name-error">
+                <p class="field-error" id="name-error" hidden></p>
+              </div>
+              <div class="form-group">
+                <span class="form-label" id="city-label">Ort</span>
+                <div class="chip-group chip-group-sm" id="city-chips" role="radiogroup" aria-labelledby="city-label">
+                  <button type="button" class="chip chip-sm" role="radio" data-city="Köping" aria-checked="false">Köping</button>
+                  <button type="button" class="chip chip-sm" role="radio" data-city="Västerås" aria-checked="false">Västerås</button>
+                  <button type="button" class="chip chip-sm" role="radio" data-city="Eskilstuna" aria-checked="false">Eskilstuna</button>
+                  <button type="button" class="chip chip-sm" role="radio" data-city="Annan ort" aria-checked="false">Annan ort</button>
+                </div>
+                <input class="form-input city-other" id="inq-city-other" name="cityOther" type="text" maxlength="80" placeholder="Vilken ort?" aria-label="Annan ort" hidden>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <div class="form-row">
+                <div>
+                  <label class="form-label" for="inq-phone">Telefon</label>
+                  <input class="form-input" id="inq-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="40" aria-describedby="contact-hint contact-error">
+                </div>
+                <div>
+                  <label class="form-label" for="inq-email">E-post</label>
+                  <input class="form-input" id="inq-email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="160" aria-describedby="contact-hint contact-error">
+                </div>
+              </div>
+              <p class="form-hint" id="contact-hint">Fyll i telefon eller e-post – minst ett av dem, så att Zoki kan nå dig.</p>
+              <p class="field-error" id="contact-error" hidden></p>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="inq-message">Beskriv ditt uppdrag <span class="req" aria-hidden="true">*</span></label>
+              <textarea class="form-input form-textarea" id="inq-message" name="message" rows="5" maxlength="3000" required placeholder="Berätta kort vad du behöver hjälp med och ungefär när det passar..." aria-describedby="message-error"></textarea>
+              <p class="field-error" id="message-error" hidden></p>
+            </div>
+
+            <div class="hp-field" aria-hidden="true">
+              <label for="inq-website">Webbplats</label>
+              <input id="inq-website" name="website" type="text" tabindex="-1" autocomplete="off">
+            </div>
+
+            <p class="form-scope">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+              Observera: Zoki utför inga elarbeten.
+            </p>
+
+            <button class="btn btn-primary btn-submit" id="inq-submit" type="submit">
+              <span class="btn-label">Skicka förfrågan</span>
+              <span class="btn-spinner" aria-hidden="true"></span>
+            </button>
+            <p class="form-error" id="form-error" role="alert" hidden></p>
+            <p class="form-privacy">Dina uppgifter används bara för att Zoki ska kunna svara på din förfrågan.</p>
+          </form>
+
+          <div class="inquiry-success" id="inquiry-success" role="status" tabindex="-1" hidden>
+            <div class="success-icon" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <h3>Tack! Din förfrågan har skickats till Zoki.</h3>
+            <p>Zoki återkommer till dig så snart som möjligt via telefon eller e-post.</p>
+            <button class="btn btn-secondary" type="button" id="inquiry-again">Skicka en ny förfrågan</button>
+          </div>
+        </div>
       </div>
     </section>
   </main>
@@ -365,12 +453,13 @@
           <a href="#tjanster">Tjänster</a>
           <a href="#sa-jobbar-zoki">Arbetssätt</a>
           <a href="#om">Om Zoki</a>
-          <a href="#kontakt">Kontakt</a>
+          <a href="#kontakt">Begär kontakt</a>
         </nav>
       </div>
       <div class="footer-bottom">
         <span>Zokis VVS &amp; Måleri · Köping med omnejd, Västerås &amp; Eskilstuna</span>
         <span>Inspirationsbilder i förhandsvisningen – egna referensbilder läggs till före lansering.</span>
+        <a class="footer-admin" href="/admin">Admin</a>
       </div>
     </div>
   </footer>
