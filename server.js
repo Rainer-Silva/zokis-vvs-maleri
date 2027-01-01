@@ -342,6 +342,195 @@ app.delete("/api/admin/inquiries/:id", requireAdmin, async (req, res) => {
   res.json({ ok: true });
 });
 
+// ---------- Faktura: settings, invoices, PDF, email ----------
+const faktura = require("./invoice");
+const fstore = faktura.createStore(DATA_DIR);
+const cryptoId = () => crypto.randomUUID();
+
+function invoiceMailMode() {
+  if (process.env.RESEND_API_KEY) return "resend";
+  if (process.env.SMTP_HOST && process.env.SMTP_USER && process.env.SMTP_PASS) return "smtp";
+  return "none";
+}
+
+async function sendInvoiceEmail(inv, pdf, settings) {
+  const mode = invoiceMailMode();
+  const to = inv.customer.email;
+  const filename = "Faktura-" + inv.invoiceNumber + ".pdf";
+  const example = faktura.isExample(settings);
+  const subject = (example ? "[EXEMPEL] " : "") + "Faktura " + inv.invoiceNumber + " från " + settings.companyName.replace(/\s*\(EXEMPEL\)/i, "");
+  const amount = faktura.formatSek(inv.totals.toPayOre).replace(/\u00a0/g, " ");
+  const text =
+    "Hej " + inv.customer.name + ",\n\n" +
+    "Tack för att du anlitade oss! Bifogat finns faktura " + inv.invoiceNumber + ".\n\n" +
+    "Att betala: " + amount + "\n" +
+    "Förfallodatum: " + inv.dueDate + "\n" +
+    "Bankgiro: " + settings.bankgiro + "\n" +
+    "Swish: " + settings.swish + "\n" +
+    "OCR / Referens: " + (inv.reference || inv.invoiceNumber) + "\n\n" +
+    (example ? settings.footerNote + "\n\n" : "") +
+    "Vänliga hälsningar\n" + (settings.contactPerson || settings.companyName) + "\n" + settings.companyName + "\n";
+  const html =
+    '<div style="font-family:Inter,Arial,sans-serif;color:#0f172a;max-width:560px">' +
+    (example ? '<p style="background:#fef3c7;color:#92400e;padding:8px 12px;border-radius:8px;font-weight:600">EXEMPELFAKTURA – företagsuppgifterna är inte verkliga ännu.</p>' : "") +
+    "<p>Hej " + escapeHtml(inv.customer.name) + ",</p>" +
+    "<p>Tack för att du anlitade oss! Bifogat finns faktura <strong>" + escapeHtml(inv.invoiceNumber) + "</strong>.</p>" +
+    '<table style="border-collapse:collapse">' +
+    [["Att betala", amount], ["Förfallodatum", inv.dueDate], ["Bankgiro", settings.bankgiro], ["Swish", settings.swish], ["OCR / Referens", inv.reference || inv.invoiceNumber]]
+      .map(([k, v]) => '<tr><td style="padding:4px 12px 4px 0;color:#475569">' + escapeHtml(k) + '</td><td style="padding:4px 0"><strong>' + escapeHtml(v) + "</strong></td></tr>").join("") +
+    "</table>" +
+    '<p style="margin-top:18px">Vänliga hälsningar<br>' + escapeHtml(settings.contactPerson || "") + "<br>" + escapeHtml(settings.companyName) + "</p></div>";
+
+  if (mode === "resend") {
+    const from = process.env.NOTIFY_FROM || "Zokis VVS & Måleri <onboarding@resend.dev>";
+    const res = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: { Authorization: "Bearer " + process.env.RESEND_API_KEY, "Content-Type": "application/json" },
+      body: JSON.stringify({
+        from, to: [to], subject, html, text,
+        ...(settings.email ? { reply_to: settings.email } : {}),
+        attachments: [{ filename, content: pdf.toString("base64") }],
+      }),
+      signal: AbortSignal.timeout(15000),
+    });
+    if (!res.ok) throw new Error("Resend " + res.status + ": " + (await res.text()).slice(0, 200));
+    return;
+  }
+  const nodemailer = require("nodemailer");
+  const port = Number(process.env.SMTP_PORT) || 587;
+  const transport = nodemailer.createTransport({
+    host: process.env.SMTP_HOST,
+    port,
+    secure: process.env.SMTP_SECURE ? process.env.SMTP_SECURE === "true" : port === 465,
+    auth: { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS },
+    connectionTimeout: 10000,
+  });
+  await transport.sendMail({
+    from: process.env.NOTIFY_FROM || process.env.SMTP_USER,
+    to,
+    subject,
+    text,
+    html,
+    ...(settings.email ? { replyTo: settings.email } : {}),
+    attachments: [{ filename, content: pdf, contentType: "application/pdf" }],
+  });
+}
+
+app.get("/api/admin/settings", requireAdmin, (req, res) => {
+  res.set("Cache-Control", "no-store");
+  res.json({ ok: true, settings: fstore.getSettings(), invoiceMailMode: invoiceMailMode() });
+});
+
+app.put("/api/admin/settings", requireAdmin, async (req, res) => {
+  const body = req.body && typeof req.body === "object" ? req.body : {};
+  const v = faktura.validateSettings(body);
+  if (v.error) return res.status(400).json({ ok: false, error: v.error });
+  const settings = await fstore.saveSettings(v.value);
+  res.json({ ok: true, settings });
+});
+
+app.get("/api/admin/invoices", requireAdmin, (req, res) => {
+  const list = fstore.listInvoices().slice().sort((a, b) => String(b.invoiceNumber).localeCompare(String(a.invoiceNumber)));
+  res.set("Cache-Control", "no-store");
+  res.json({ ok: true, invoices: list, invoiceMailMode: invoiceMailMode(), today: faktura.stockholmToday(), settings: fstore.getSettings() });
+});
+
+app.post("/api/admin/invoices", requireAdmin, async (req, res) => {
+  const body = req.body && typeof req.body === "object" ? req.body : {};
+  const settings = fstore.getSettings();
+  const v = faktura.validateInvoice(body, settings, null);
+  if (v.error) return res.status(400).json({ ok: false, error: v.error });
+  const now = new Date().toISOString();
+  const inv = await fstore.createInvoice((data) => {
+    const year = v.value.invoiceDate.slice(0, 4);
+    return Object.assign({ id: cryptoId(), invoiceNumber: faktura.nextInvoiceNumber(data, year), status: "utkast", createdAt: now, updatedAt: now, sentAt: null, sentTo: null }, v.value);
+  });
+  res.status(201).json({ ok: true, invoice: inv });
+});
+
+app.patch("/api/admin/invoices/:id", requireAdmin, async (req, res) => {
+  const body = req.body && typeof req.body === "object" ? req.body : {};
+  if (body.status !== undefined && !faktura.INVOICE_STATUSES.includes(body.status)) {
+    return res.status(400).json({ ok: false, error: "Ogiltig status." });
+  }
+  const contentKeys = ["customer", "invoiceDate", "paymentDays", "reference", "notes", "rotEnabled", "rotPersons", "items"];
+  const wantsEdit = contentKeys.some((k) => body[k] !== undefined);
+  const settings = fstore.getSettings();
+  let validationError = null;
+  const updated = await fstore.updateInvoice(req.params.id, (inv) => {
+    if (wantsEdit) {
+      if (inv.status !== "utkast" && body.forceEdit !== true) {
+        validationError = "Endast utkast kan ändras. Byt status till Utkast först.";
+        return { error: true };
+      }
+      const v = faktura.validateInvoice(body, settings, inv);
+      if (v.error) { validationError = v.error; return { error: true }; }
+      Object.assign(inv, v.value);
+    }
+    if (body.status !== undefined) inv.status = body.status;
+    inv.updatedAt = new Date().toISOString();
+    return inv;
+  });
+  if (validationError) return res.status(400).json({ ok: false, error: validationError });
+  if (!updated) return res.status(404).json({ ok: false, error: "Fakturan hittades inte." });
+  res.json({ ok: true, invoice: updated });
+});
+
+app.delete("/api/admin/invoices/:id", requireAdmin, async (req, res) => {
+  const removed = await fstore.deleteInvoice(req.params.id);
+  if (!removed) return res.status(404).json({ ok: false, error: "Fakturan hittades inte." });
+  res.json({ ok: true });
+});
+
+app.get("/api/admin/invoices/:id/pdf", requireAdmin, async (req, res) => {
+  const inv = fstore.getInvoice(req.params.id);
+  if (!inv) return res.status(404).json({ ok: false, error: "Fakturan hittades inte." });
+  try {
+    const pdf = await faktura.renderInvoicePdf(inv, fstore.getSettings());
+    res.set("Content-Type", "application/pdf");
+    res.set("Content-Disposition", (req.query.download === "1" ? "attachment" : "inline") + '; filename="Faktura-' + inv.invoiceNumber + '.pdf"');
+    res.set("Cache-Control", "no-store");
+    res.send(pdf);
+  } catch (err) {
+    console.error("[faktura] pdf failed:", err);
+    res.status(500).json({ ok: false, error: "Kunde inte skapa PDF." });
+  }
+});
+
+app.post("/api/admin/invoices/:id/send", requireAdmin, async (req, res) => {
+  const inv = fstore.getInvoice(req.params.id);
+  if (!inv) return res.status(404).json({ ok: false, error: "Fakturan hittades inte." });
+  const override = req.body && typeof req.body.to === "string" ? req.body.to.trim() : "";
+  const to = override || inv.customer.email;
+  if (!to || !emailOk(to)) return res.status(400).json({ ok: false, error: "Kunden saknar en giltig e-postadress. Lägg till e-post på fakturan först." });
+  if (invoiceMailMode() === "none") {
+    return res.status(503).json({ ok: false, error: "E-post är inte konfigurerat ännu. Lägg till SMTP (SMTP_HOST, SMTP_USER, SMTP_PASS) eller RESEND_API_KEY i Railway för att skicka fakturor. Du kan ladda ner PDF:en och skicka den själv under tiden." });
+  }
+  const settings = fstore.getSettings();
+  let pdf;
+  try {
+    pdf = await faktura.renderInvoicePdf(inv, settings);
+  } catch (err) {
+    console.error("[faktura] pdf failed:", err);
+    return res.status(500).json({ ok: false, error: "Kunde inte skapa PDF." });
+  }
+  try {
+    await sendInvoiceEmail(Object.assign({}, inv, { customer: Object.assign({}, inv.customer, { email: to }) }), pdf, settings);
+  } catch (err) {
+    console.error("[faktura] email failed:", err.message);
+    return res.status(502).json({ ok: false, error: "E-posten kunde inte skickas. Kontrollera e-postinställningarna i Railway och försök igen." });
+  }
+  const sentAt = new Date().toISOString();
+  const updated = await fstore.updateInvoice(inv.id, (x) => {
+    if (x.status === "utkast") x.status = "skickad";
+    x.sentAt = sentAt;
+    x.sentTo = to;
+    x.updatedAt = sentAt;
+    return x;
+  });
+  res.json({ ok: true, invoice: updated || inv, sentTo: to });
+});
+
 // Admin UI
 app.get(["/admin", "/admin/"], (req, res) => {
   res.set("Cache-Control", "no-store");
