@@ -1,1 +1,380 @@
-<!doctype html><html lang="sv"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Zokis VVS & Måleri</title><style>*{box-sizing:border-box}body{margin:0;background:#f8f3e9;color:#233c40;font:17px/1.65 system-ui,sans-serif}header,section,footer{padding:32px max(6vw,24px)}header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}a{color:inherit}nav a{margin-right:18px}h1,h2,h3,.brand{font-family:Georgia,serif;line-height:1.15}h1{font-size:clamp(42px,7vw,85px);margin:18px 0}h2{font-size:38px}.brand{font-size:26px;font-weight:bold}.hero{background:#e5d7c2;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));align-items:center;gap:35px;padding-top:65px;padding-bottom:65px}.button{display:inline-block;background:#29474a;color:white;padding:13px 22px;border-radius:5px;text-decoration:none}.art{background:#29474a;border-radius:120px 120px 12px 12px;min-height:320px;display:grid;place-items:center;color:#e5d7c2}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}.cards article{background:#fffaf2;padding:25px;border:1px solid #ded2bd;border-radius:8px}.band,footer{background:#29474a;color:#fffaf2}.small{font-size:14px}footer{padding-top:45px;padding-bottom:45px}</style><header><div class="brand">Zokis VVS & Måleri</div><nav><a href="#tjanster">Tjänster</a><a href="#om">Om Zoki</a><a href="#kontakt">Kontakt</a></nav></header><main><section class="hero"><div><strong>KÖPING · VÄSTERÅS · ESKILSTUNA</strong><h1>Hantverk med omtanke.</h1><p>VVS, måleri och praktisk hjälp för ditt hem eller företag. Med 22 års erfarenhet och ett personligt bemötande.</p><a class="button" href="#kontakt">Kontakta Zoki</a></div><div class="art"><svg viewBox="0 0 280 240" width="75%" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M25 105L140 20l115 85M48 91v125h184V91"/><path d="M102 91c-12 21-28 37-28 53a28 28 0 0056 0c0-16-16-32-28-53z"/><rect x="154" y="100" width="50" height="25" rx="4"/><path d="M204 112h12v32h-37v20m0 0v30"/><path d="M165 165h28v29h-28z"/></svg></div></section><section id="tjanster"><h2>Så kan jag hjälpa dig</h2><div class="cards"><article><h3>VVS</h3><p>Installationer, felsökning, reparationer och hjälp vid akuta problem efter överenskommelse.</p></article><article><h3>Måleri</h3><p>Målning av väggar, tak och andra ytor. Omsorg om detaljerna från förarbete till finish.</p></article><article><h3>Snickeri & montering</h3><p>Praktiska lösningar, möbelmontering och mindre snickeriarbeten.</p></article><article><h3>Renovering</h3><p>Hjälp med renoveringsprojekt och kakelarbete efter bedömning av uppdraget. Inga elarbeten.</p></article></div></section><section class="band" id="om"><h2>22 års erfarenhet</h2><p>Jag heter Zoran, men kallas Zoki. Jag hjälper privatpersoner och företag i Köping med omnejd, Västerås och Eskilstuna. Tillgänglig efter behov och överenskommelse.</p></section><section id="kontakt"><h2>Berätta om ditt projekt</h2><p>Ring Zoki för att diskutera ditt uppdrag eller be om en offert.</p><p><strong>Telefon och e-post kommer snart.</strong></p><p class="small">Förhandsvisning – kontaktuppgifter, företagsinformation och bilder på utförda arbeten läggs till före lansering.</p></section></main><footer>Zokis VVS & Måleri · Köping med omnejd</footer></html>
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Zokis VVS &amp; Måleri — Hantverk med omtanke i Köping, Västerås &amp; Eskilstuna</title>
+  <meta name="description" content="VVS, måleri, snickeri, montering och renovering för privatpersoner och företag i Köping med omnejd, Västerås och Eskilstuna. 22 års erfarenhet. Inga elarbeten.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#innehall">Hoppa till innehållet</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-link" href="#">
+        <img class="brand-mark" src="assets/logo.svg" alt="" width="38" height="38">
+        <span class="brand-text">
+          <span class="brand-name">Zokis VVS &amp; Måleri</span>
+          <span class="brand-loc">Köping · Västerås · Eskilstuna</span>
+        </span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Huvudmeny">
+        <a href="#tjanster">Tjänster</a>
+        <a href="#sa-jobbar-zoki">Arbetssätt</a>
+        <a href="#om">Om Zoki</a>
+        <a href="#kontakt">Kontakt</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="btn btn-primary btn-header" href="#kontakt">Kontakta Zoki</a>
+        <button
+          id="menu-toggle"
+          class="menu-toggle"
+          type="button"
+          aria-label="Öppna meny"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+        >
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7"/>
+            <line x1="4" y1="12" x2="20" y2="12"/>
+            <line x1="4" y1="17" x2="20" y2="17"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div id="drawer-backdrop" class="drawer-backdrop" aria-hidden="true"></div>
+
+  <aside id="mobile-drawer" class="mobile-drawer" aria-label="Mobilmeny" aria-hidden="true">
+    <div class="drawer-header">
+      <span class="brand-link">
+        <img class="brand-mark" src="assets/logo.svg" alt="" width="34" height="34">
+        <span class="brand-name">Zokis VVS &amp; Måleri</span>
+      </span>
+      <button id="drawer-close" class="drawer-close" type="button" aria-label="Stäng meny">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="6" y1="6" x2="18" y2="18"/>
+          <line x1="18" y1="6" x2="6" y2="18"/>
+        </svg>
+      </button>
+    </div>
+
+    <nav class="drawer-nav" aria-label="Mobilnavigering">
+      <a href="#tjanster">
+        <span>Tjänster</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+      </a>
+      <a href="#sa-jobbar-zoki">
+        <span>Arbetssätt</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+      </a>
+      <a href="#om">
+        <span>Om Zoki</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+      </a>
+      <a href="#kontakt">
+        <span>Kontakt</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+      </a>
+    </nav>
+
+    <div class="drawer-footer">
+      <a class="btn btn-primary" href="#kontakt">Kontakta Zoki</a>
+      <p class="drawer-meta">
+        Köping · Västerås · Eskilstuna<br>
+        22 års erfarenhet · Inga elarbeten
+      </p>
+    </div>
+  </aside>
+
+  <main id="innehall">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="region-pill">
+            <span class="region-dot" aria-hidden="true"></span>
+            Köping · Västerås · Eskilstuna
+          </span>
+          <h1>Hantverk med omtanke – rätt gjort från början.</h1>
+          <p class="hero-lead">
+            VVS, måleri, snickeri och renovering för ditt hem eller företag. Med 22 års erfarenhet, noggrannhet i detaljerna och ett personligt bemötande.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#kontakt">Kontakta Zoki</a>
+            <a class="btn btn-secondary" href="#tjanster">Se tjänster</a>
+          </div>
+
+          <ul class="hero-trust" aria-label="Trygghetsfakta">
+            <li>
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              22 års erfarenhet
+            </li>
+            <li>
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              Privatpersoner &amp; företag
+            </li>
+            <li>
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              Raka besked – inga elarbeten
+            </li>
+          </ul>
+        </div>
+
+        <div class="hero-media">
+          <div class="hero-photo-frame">
+            <img
+              src="assets/hero-vvs.jpg"
+              alt="Ljust skandinaviskt badrum med stilren VVS-blandare, vita kakelplattor och kommod i ljus ek"
+              width="1152"
+              height="864"
+              fetchpriority="high"
+            >
+            <div class="hero-badge">
+              <span class="hero-badge-num">22 år</span>
+              <span class="hero-badge-text">
+                <strong>Tryggt lokalt hantverk</strong>
+                <span>Direkt kontakt med Zoki</span>
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tjanster" class="section section-surface">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <span class="eyebrow">Tjänster</span>
+          <h2>Så kan jag hjälpa dig</h2>
+          <p>Praktisk, pålitlig hjälp för hem och företag – från mindre reparationer till större uppdrag efter överenskommelse.</p>
+        </div>
+
+        <div class="services-grid">
+          <article class="service-card" data-reveal>
+            <div class="service-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2.7C12 2.7 6 9.5 6 14a6 6 0 0 0 12 0c0-4.5-6-11.3-6-11.3z"/>
+                <path d="M9.5 14.5a2.5 2.5 0 0 0 2.5 2.5"/>
+              </svg>
+            </div>
+            <h3>VVS</h3>
+            <p>Installationer, felsökning, reparationer och hjälp vid akuta problem efter överenskommelse.</p>
+          </article>
+
+          <article class="service-card" data-reveal>
+            <div class="service-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="14" height="6" rx="2"/>
+                <path d="M17 6h2a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2h-7v3"/>
+                <rect x="10" y="15" width="4" height="6" rx="1"/>
+              </svg>
+            </div>
+            <h3>Måleri</h3>
+            <p>Målning av väggar, tak och andra ytor. Omsorg om detaljerna från förarbete till finish.</p>
+          </article>
+
+          <article class="service-card" data-reveal>
+            <div class="service-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+              </svg>
+            </div>
+            <h3>Snickeri &amp; montering</h3>
+            <p>Praktiska lösningar, möbelmontering och mindre snickeriarbeten för ett välfungerande hem.</p>
+          </article>
+
+          <article class="service-card" data-reveal>
+            <div class="service-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 10.5L12 3l9 7.5"/>
+                <path d="M5 9.5V20h14V9.5"/>
+                <rect x="9.5" y="13.5" width="5" height="6.5" rx="0.5"/>
+              </svg>
+            </div>
+            <h3>Renovering</h3>
+            <p>Hjälp med renoveringsprojekt och kakelarbete efter bedömning av uppdraget. Inga elarbeten.</p>
+          </article>
+        </div>
+
+        <div class="scope-notice" data-reveal>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"/>
+            <line x1="12" y1="8" x2="12" y2="12"/>
+            <line x1="12" y1="16" x2="12.01" y2="16"/>
+          </svg>
+          <p>
+            <strong>Viktigt att veta – inga elarbeten:</strong> Zokis VVS &amp; Måleri utför inte elinstallationer eller elarbeten. För arbeten som kräver elbehörighet hänvisas alltid till certifierad elektriker.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="sa-jobbar-zoki" class="section">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <span class="eyebrow">Arbetssätt</span>
+          <h2>Noggrannhet som märks i vardagen</h2>
+          <p>Bra hantverk handlar lika mycket om förarbete, ordning och raka besked som om själva slutresultatet.</p>
+        </div>
+
+        <div class="gallery-grid">
+          <figure class="editorial-card" style="margin:0;" data-reveal>
+            <div class="editorial-media">
+              <img
+                src="assets/craft-maleri.jpg"
+                alt="Ljust nymålat skandinaviskt vardagsrum med släta vita väggar och noggrant målade lister"
+                width="960"
+                height="720"
+                loading="lazy"
+              >
+            </div>
+            <figcaption class="editorial-body">
+              <span class="editorial-tag">Måleri &amp; ytfinish</span>
+              <h3>Snygga ytor från grunden</h3>
+              <p>Omsorgsfullt underarbete, täckning och skarpa linjer längs lister, tak och snickerier.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="editorial-card" style="margin:0;" data-reveal>
+            <div class="editorial-media">
+              <img
+                src="assets/craft-renovering.jpg"
+                alt="Modernt skandinaviskt kök med ljusa ekdetaljer, vitt kakel och stilren köksblandare"
+                width="960"
+                height="720"
+                loading="lazy"
+              >
+            </div>
+            <figcaption class="editorial-body">
+              <span class="editorial-tag">Renovering &amp; VVS</span>
+              <h3>Funktion och finish i balans</h3>
+              <p>Genomtänkta installationer, kakelarbete och montering anpassat efter ditt utrymme.</p>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="process-grid">
+          <div class="process-step" data-reveal>
+            <span class="step-num">01</span>
+            <h3>Vi går igenom uppdraget</h3>
+            <p>Du berättar vad du behöver hjälp med, så tittar vi tillsammans på omfattning och förutsättningar.</p>
+          </div>
+          <div class="process-step" data-reveal>
+            <span class="step-num">02</span>
+            <h3>Tydlig överenskommelse</h3>
+            <p>Raka besked om tid, upplägg och vad som ingår innan arbetet sätter igång.</p>
+          </div>
+          <div class="process-step" data-reveal>
+            <span class="step-num">03</span>
+            <h3>Noggrant utfört arbete</h3>
+            <p>Snyggt resultat, ordning på plats och ett personligt bemötande hela vägen i mål.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="om" class="section section-sky">
+      <div class="container about-grid">
+        <div class="about-copy" data-reveal>
+          <span class="eyebrow">Om Zoki</span>
+          <h2>22 års erfarenhet och ett personligt bemötande</h2>
+          <p>
+            Jag heter Zoran, men kallas Zoki. Jag hjälper privatpersoner och företag i Köping med omnejd, Västerås och Eskilstuna med VVS, måleri, snickeri, montering och renovering.
+          </p>
+          <p>
+            För mig är det viktigt att du känner dig trygg – från första samtalet till färdigt arbete. Jag är tillgänglig efter behov och överenskommelse.
+          </p>
+        </div>
+
+        <div class="stats-stack" data-reveal>
+          <div class="stat-card">
+            <span class="stat-value">22 år</span>
+            <span class="stat-label">Erfarenhet av praktiskt hantverk inom VVS, måleri och renovering.</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-value">3 orter</span>
+            <span class="stat-label">Verksam i Köping med omnejd, Västerås och Eskilstuna.</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-value">1 kontakt</span>
+            <span class="stat-label">Du pratar direkt med Zoki – enkelt, personligt och utan mellanhänder.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="kontakt" class="section">
+      <div class="container">
+        <div class="contact-card" data-reveal>
+          <span class="eyebrow">Kontakt</span>
+          <h2>Berätta om ditt projekt</h2>
+          <p class="contact-lead">
+            Hör av dig till Zoki för att diskutera ditt uppdrag eller be om en offert – stort som smått.
+          </p>
+
+          <div class="contact-status" role="status">
+            <div class="contact-status-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+              </svg>
+            </div>
+            <div>
+              <strong>Telefon och e-post kommer snart.</strong>
+              <p>Förhandsvisning – kontaktuppgifter, företagsinformation och bilder på utförda arbeten läggs till före lansering.</p>
+            </div>
+          </div>
+
+          <div class="contact-facts">
+            <div class="contact-fact">
+              <span>Område</span>
+              <strong>Köping · Västerås · Eskilstuna</strong>
+            </div>
+            <div class="contact-fact">
+              <span>Kunder</span>
+              <strong>Privatpersoner &amp; företag</strong>
+            </div>
+            <div class="contact-fact">
+              <span>Avgränsning</span>
+              <strong>Inga elarbeten</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <a class="brand-link" href="#">
+          <img class="brand-mark" src="assets/logo.svg" alt="" width="32" height="32">
+          <span class="brand-name">Zokis VVS &amp; Måleri</span>
+        </a>
+        <nav class="footer-nav" aria-label="Sidfotsmeny">
+          <a href="#tjanster">Tjänster</a>
+          <a href="#sa-jobbar-zoki">Arbetssätt</a>
+          <a href="#om">Om Zoki</a>
+          <a href="#kontakt">Kontakt</a>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <span>Zokis VVS &amp; Måleri · Köping med omnejd, Västerås &amp; Eskilstuna</span>
+        <span>Inspirationsbilder i förhandsvisningen – egna referensbilder läggs till före lansering.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
