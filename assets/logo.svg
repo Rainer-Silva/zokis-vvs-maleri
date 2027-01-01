@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none" role="img" aria-label="Zokis VVS &amp; Måleri">
+  <defs>
+    <linearGradient id="nordicBlue" x1="6" y1="4" x2="58" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0EA5E9"/>
+      <stop offset="55%" stop-color="#0284C7"/>
+      <stop offset="100%" stop-color="#0369A1"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#nordicBlue)"/>
+  <rect x="3" y="3" width="58" height="58" rx="15" stroke="#FFFFFF" stroke-opacity="0.18" stroke-width="2"/>
+  <path d="M18 20.5H45.5L21 44H46" stroke="#FFFFFF" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M44.5 14.2C44.5 14.2 49.5 19.6 49.5 22.8C49.5 25.56 47.26 27.8 44.5 27.8C41.74 27.8 39.5 25.56 39.5 22.8C39.5 19.6 44.5 14.2 44.5 14.2Z" fill="#BAE6FD" fill-opacity="0.92"/>
+</svg>
