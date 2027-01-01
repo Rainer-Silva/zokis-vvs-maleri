@@ -1,4 +1,11 @@
-FROM nginx:alpine
-COPY index.html styles.css app.js /usr/share/nginx/html/
-COPY assets/ /usr/share/nginx/html/assets/
+FROM node:20-alpine
+WORKDIR /app
+ENV NODE_ENV=production
+COPY package.json package-lock.json ./
+RUN npm ci --omit=dev
+COPY server.js index.html styles.css app.js ./
+COPY assets/ ./assets/
+COPY admin/ ./admin/
+ENV PORT=80
 EXPOSE 80
+CMD ["node", "server.js"]
